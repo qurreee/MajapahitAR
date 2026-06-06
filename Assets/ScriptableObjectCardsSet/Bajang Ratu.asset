@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71a21ecd48fd85149b6399cf8c9bcee1, type: 3}
+  m_Name: Bajang Ratu
+  m_EditorClassIdentifier: Assembly-CSharp::CardSet
+  setName: Bajang Ratu
+  requiredCards:
+  - BRatap
+  - BRdinding
+  - BRpondasi
+  narrationText: "Candi Bajang Ratu adalah gapura peninggalan Majapahit yang diduga
+    berkaitan dengan Raja Jayanegara. \nBangunan ini memiliki ukiran yang indah dan
+    detail arsitektur yang khas. \nCandi ini dipercaya menjadi pintu masuk ke kawasan
+    suci atau kompleks penting kerajaan."
+  contentImage: {fileID: 21300000, guid: a7072c10574098942af411750d3412a1, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

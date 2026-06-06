@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71a21ecd48fd85149b6399cf8c9bcee1, type: 3}
+  m_Name: Tikus
+  m_EditorClassIdentifier: Assembly-CSharp::CardSet
+  setName: Tikus
+  requiredCards:
+  - Tatap
+  - Tdinding
+  - Tpondasi
+  narrationText: "Candi Tikus merupakan petirtaan atau tempat pemandian suci yang
+    ditemukan di kawasan Trowulan. \nStrukturnya berbentuk kolam dengan bangunan
+    bertingkat di bagian tengah. \nCandi ini diperkirakan digunakan untuk ritual
+    keagamaan yang berkaitan dengan air sebagai simbol kesucian."
+  contentImage: {fileID: 21300000, guid: 010b088dce0bb00439c8dd48851a6298, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

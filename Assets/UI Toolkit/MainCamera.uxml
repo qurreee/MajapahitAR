@@ -7,7 +7,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="" style="flex-grow: 10;"/>
         <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
-            <ui:VisualElement name="VisualElement" style="flex-grow: 6;"/>
+            <ui:Label text="Label" name="DebugText" style="flex-grow: 9; font-size: 47px; color: rgb(255, 255, 255);"/>
             <ui:Button text="Quiz" name="QuizButton" style="flex-grow: 1; font-size: 32px;"/>
         </ui:VisualElement>
     </ui:VisualElement>

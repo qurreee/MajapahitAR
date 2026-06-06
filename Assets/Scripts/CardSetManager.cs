@@ -1,165 +1,252 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.XR.ARFoundation;
-using System.Collections.Generic;
 using UnityEngine.XR.ARSubsystems;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UIElements;
-using System.Collections;
 
 public class CardSetManager : MonoBehaviour
 {
+    // ---------------------------------------------------------------
+    // Inspector
+    // ---------------------------------------------------------------
     [Header("AR")]
     public ARTrackedImageManager imageManager;
 
     [Header("Card Sets")]
     public List<CardSet> cardSets;
 
-    //DetecedCards
-    HashSet<string> detectedCards = new HashSet<string>();
+    [Header("Content Display")]
+    [Tooltip("The single ARContentDisplay prefab instance already placed in the scene.")]
+    public ARContentDisplay contentDisplay;
 
-    private GameObject spawnedObject;
-    public TextMeshProUGUI debugText;
+    [Tooltip("How high above the middle card (in metres) to place the display.")]
+    public float displayHeightOffset = 0.1f;
 
+    [Tooltip("How long to show the content before hiding it (seconds).")]
+    public float displayDuration = 10f;
+
+    [Tooltip("Cooldown after content hides before a new set can trigger (seconds).")]
+    public float cooldownDuration = 2f;
+
+    [Header("UI")]
     public UIDocument uiDocument;
-    private Label cardListLabel;
-    private Label cardCountLabel;
-    private Label modelTimerLable;
 
+    // ---------------------------------------------------------------
+    // Private state
+    // ---------------------------------------------------------------
 
-    bool isOnCooldown = false;
-    bool wasSetCompleted = false;
+    // All cards currently being tracked (by reference image name)
+    private readonly HashSet<string> _detectedCards = new HashSet<string>();
+
+    // Map from reference image name → the live ARTrackedImage, so we can read its pose
+    private readonly Dictionary<string, ARTrackedImage> _trackedImagesByName =
+        new Dictionary<string, ARTrackedImage>();
+
+    private CardSet _activeSet;        // Set currently being displayed
+    private bool _isShowingContent;    // True while the timer coroutine is running
+    private bool _isOnCooldown;        // True during the post-hide cooldown
+
+    // UI Toolkit labels
+    private Label _cardListLabel;
+    private Label _cardCountLabel;
+    private Label _modelTimerLabel;
+
+    // ---------------------------------------------------------------
+    // Unity lifecycle
+    // ---------------------------------------------------------------
 
     private void Start()
     {
-        var root = uiDocument.rootVisualElement;
-        cardListLabel = root.Q<Label>("CardList");
-        cardCountLabel = root.Q<Label>("CardCount");
-        modelTimerLable = root.Q<Label>("ModelTimer");
-    }
-    void OnEnable()
-    {
-        imageManager.trackedImagesChanged += OnTrackedImagesChanged;
-        spawnedObject = null;
+        if (uiDocument != null)
+        {
+            var root = uiDocument.rootVisualElement;
+            _cardListLabel = root.Q<Label>("CardList");
+            _cardCountLabel = root.Q<Label>("CardCount");
+            _modelTimerLabel = root.Q<Label>("ModelTimer");
+        }
+
+        // Make sure the display starts hidden
+        if (contentDisplay != null)
+            contentDisplay.gameObject.SetActive(false);
     }
 
-    void OnDisable()
+    private void OnEnable()
+    {
+        imageManager.trackedImagesChanged += OnTrackedImagesChanged;
+    }
+
+    private void OnDisable()
     {
         imageManager.trackedImagesChanged -= OnTrackedImagesChanged;
     }
 
-    void OnTrackedImagesChanged(ARTrackedImagesChangedEventArgs args)
+    private void Update()
     {
-        foreach (var img in args.added){
-            UpdateCard(img);
-        }
-        foreach (var img in args.updated)
+        // While content is visible, keep it anchored to the middle card in case
+        // the user moves their phone (the card pose updates each frame).
+        if (_isShowingContent && _activeSet != null && contentDisplay != null)
         {
-            UpdateCard(img);
+            TryAnchorToMiddleCard(_activeSet);
         }
-        foreach (var img in args.removed)
-        {
-            detectedCards.Remove(img.referenceImage.name);
-        }
-        CheckSets();
     }
 
-    void UpdateCard(ARTrackedImage img)
+    // ---------------------------------------------------------------
+    // AR tracking callbacks
+    // ---------------------------------------------------------------
+
+    private void OnTrackedImagesChanged(ARTrackedImagesChangedEventArgs args)
     {
-        string name = img.referenceImage.name;
+        foreach (var img in args.added) RegisterCard(img);
+        foreach (var img in args.updated) RegisterCard(img);
+        foreach (var img in args.removed) UnregisterCard(img);
 
-        if (img.trackingState == TrackingState.Tracking)
-        {
-            detectedCards.Add(name);
-
-        }
-        else
-        {
-            detectedCards.Remove(name);
-
-        }
-
+        CheckSets();
         UpdateDebugUI();
     }
 
-    void CheckSets()
+    private void RegisterCard(ARTrackedImage img)
     {
+        string cardName = img.referenceImage.name;
+
+        if (img.trackingState == TrackingState.Tracking)
+        {
+            _detectedCards.Add(cardName);
+            _trackedImagesByName[cardName] = img;
+        }
+        else
+        {
+            _detectedCards.Remove(cardName);
+            _trackedImagesByName.Remove(cardName);
+        }
+    }
+
+    private void UnregisterCard(ARTrackedImage img)
+    {
+        string cardName = img.referenceImage.name;
+        _detectedCards.Remove(cardName);
+        _trackedImagesByName.Remove(cardName);
+    }
+
+    // ---------------------------------------------------------------
+    // Set detection
+    // ---------------------------------------------------------------
+
+    private void CheckSets()
+    {
+        // Do nothing if content is already showing or we're in cooldown
+        if (_isShowingContent || _isOnCooldown)
+            return;
+
         foreach (var set in cardSets)
         {
-            bool isComplete = IsSetCompleted(set);
-
-            if (isComplete && !wasSetCompleted)
+            if (IsSetComplete(set))
             {
-                SpawnSet(set);
-                wasSetCompleted = true;
-            }
-            else if (!isComplete)
-            {
-                wasSetCompleted = false;
+                TriggerSet(set);
+                return; // one at a time — stop after the first match
             }
         }
     }
 
-    bool IsSetCompleted(CardSet set)
+    private bool IsSetComplete(CardSet set)
     {
-        foreach(var card in set.requiredCards)
+        foreach (var card in set.requiredCards)
         {
-            if (!detectedCards.Contains(card))
-             return false;
+            if (!_detectedCards.Contains(card))
+                return false;
         }
         return true;
     }
 
-    void SpawnSet(CardSet set)
+    private void TriggerSet(CardSet set)
     {
-        if (spawnedObject != null || isOnCooldown)
+        _activeSet = set;
+        _isShowingContent = true;
+
+        // Position the display on the middle card before making it visible
+        TryAnchorToMiddleCard(set);
+
+        contentDisplay.Display(set);
+
+        StartCoroutine(ContentTimer(displayDuration));
+    }
+
+    // ---------------------------------------------------------------
+    // Positioning
+    // ---------------------------------------------------------------
+
+    /// <summary>
+    /// Moves contentDisplay to sit above requiredCards[1] (the middle card).
+    /// Falls back to index 0 if the set has fewer than 2 cards.
+    /// </summary>
+    private void TryAnchorToMiddleCard(CardSet set)
+    {
+        if (set.requiredCards == null || set.requiredCards.Count == 0)
             return;
 
-        cardListLabel.text += set.setName;
+        // Pick middle card name: index 1 if available, otherwise index 0
+        int middleIndex = set.requiredCards.Count > 1 ? 1 : 0;
+        string middleCardName = set.requiredCards[middleIndex];
 
-        spawnedObject = Instantiate(set.resultPrefab);
-        spawnedObject.transform.SetParent(UnityEngine.Camera.main.transform);
-        spawnedObject.transform.localPosition = new Vector3(0, 0, 5f);
-        spawnedObject.transform.localRotation = Quaternion.identity;
-
-        StartCoroutine(ModelTimer(10f));
-    }
-
-
-    void UpdateDebugUI()
-    {
-        // Card List
-        string listText = "Detected Cards:\n";
-
-        foreach (var card in detectedCards)
+        if (_trackedImagesByName.TryGetValue(middleCardName, out ARTrackedImage trackedImage))
         {
-            listText += "- " + card + "\n";
+            Vector3 targetPos = trackedImage.transform.position
+                                + trackedImage.transform.up * displayHeightOffset;
+
+            // Face the same direction as the card (flat on the table = facing up)
+            contentDisplay.TrackPosition(targetPos, trackedImage.transform.rotation);
         }
-
-        cardListLabel.text = listText;
-
-        // Card Count
-        cardCountLabel.text = detectedCards.Count.ToString();
+        // If the middle card is no longer tracked (out of frame), content stays where it
+        // was last placed — this satisfies "content stays until timer ends".
     }
 
-    IEnumerator ModelTimer(float duration)
+    // ---------------------------------------------------------------
+    // Timer coroutine
+    // ---------------------------------------------------------------
+
+    private IEnumerator ContentTimer(float duration)
     {
         float timeLeft = duration;
 
-        while (timeLeft > 0)
+        while (timeLeft > 0f)
         {
-            modelTimerLable.text = "Time: " + Mathf.Ceil(timeLeft);
+            if (_modelTimerLabel != null)
+                _modelTimerLabel.text = "Time: " + Mathf.CeilToInt(timeLeft);
+
             timeLeft -= Time.deltaTime;
             yield return null;
         }
 
-        Destroy(spawnedObject);
-        spawnedObject = null;
+        // Hide content
+        contentDisplay.Hide();
+        _activeSet = null;
+        _isShowingContent = false;
 
-        modelTimerLable.text = "";
+        if (_modelTimerLabel != null)
+            _modelTimerLabel.text = "";
 
-        // Start cooldown
-        isOnCooldown = true;
-        yield return new WaitForSeconds(2f); // adjust
-        isOnCooldown = false;
+        // Cooldown so the same set doesn't instantly re-trigger
+        _isOnCooldown = true;
+        yield return new WaitForSeconds(cooldownDuration);
+        _isOnCooldown = false;
+    }
+
+    // ---------------------------------------------------------------
+    // Debug UI
+    // ---------------------------------------------------------------
+
+    private void UpdateDebugUI()
+    {
+        if (_cardListLabel != null)
+        {
+            string listText = "Detected Cards:\n";
+            foreach (var card in _detectedCards)
+                listText += "- " + card + "\n";
+            _cardListLabel.text = listText;
+        }
+
+        if (_cardCountLabel != null)
+            _cardCountLabel.text = _detectedCards.Count.ToString();
     }
 }

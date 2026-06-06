@@ -7,5 +7,13 @@ public class CardSet : ScriptableObject
 {
     public string setName;
     public List<string> requiredCards;
-    public GameObject resultPrefab;
+
+
+    [TextArea(5, 10)]
+    public string narrationText;
+    [Header("Visual")]
+    public Sprite contentImage;
+    public GameObject modelPrefab;
+    [Header("Audio")]
+    public AudioClip narrationAudio;
 }

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71a21ecd48fd85149b6399cf8c9bcee1, type: 3}
+  m_Name: Jabung
+  m_EditorClassIdentifier: Assembly-CSharp::CardSet
+  setName: Jabung
+  requiredCards:
+  - Jatap
+  - Jdinding
+  - Jpondasi
+  narrationText: "Candi Jabung terletak di Probolinggo dan merupakan peninggalan
+    Majapahit yang masih terawat dengan baik. \nCandi ini dibangun dari bata merah
+    dan memiliki relief yang menghiasi dindingnya. \nMenurut catatan sejarah, candi
+    ini berkaitan dengan penghormatan terhadap tokoh penting pada masa Majapahit."
+  contentImage: {fileID: 21300000, guid: 6b732ed0370f42746b751d224d1acd65, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

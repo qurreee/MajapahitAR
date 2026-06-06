@@ -1,0 +1,127 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+
+public class ARContentDisplay : MonoBehaviour
+{
+    [Header("3D Model")]
+    [Tooltip("Empty child gameobject where the model prefab will be spawned above the card")]
+    public Transform modelAnchor;
+
+    [Header("UI References")]
+    public TextMeshProUGUI cardSetNameText;
+    public UnityEngine.UI.Image contentImage;
+    public TextMeshProUGUI narrationText;
+
+    [Header("Audio")]
+    public AudioSource audioSource;
+
+    //Track teh current spawned model so we can destroy
+    private GameObject _spawnedObject;
+
+
+    [Header("Testing")]
+    public CardSet testSet;
+    /// <summary>
+    /// populate and show all available content from cardset
+    /// call once when set is complete
+    /// </summary>
+
+    public UIDocument UIDocument;
+    private Label _debugLabel;
+
+    private void Awake()
+    {
+        if (UIDocument != null)
+        {
+            var root = UIDocument.rootVisualElement;
+            _debugLabel = root.Q<Label>("DebugText");
+        }
+
+        }
+
+    public void Display(CardSet set)
+    {
+        gameObject.SetActive(true);
+
+        Debug.Log($"Display called — image: {set.contentImage}, text: {set.narrationText}, imageComp: {contentImage}, textComp: {narrationText}");
+        
+        if (_debugLabel != null)
+        {
+            _debugLabel.text = $"img:{contentImage != null} sprite:{set.contentImage != null} active:{contentImage?.gameObject.activeSelf} narr:{narrationText != null}";
+        }
+
+        if (cardSetNameText != null)
+        {
+            cardSetNameText.text = set.setName;
+        }
+        if ( narrationText != null)
+        {
+            
+            narrationText.text = set.narrationText;
+            narrationText.gameObject.SetActive(!string.IsNullOrEmpty(set.narrationText));
+        }
+        else
+        {
+            Debug.Log("Narration Text Missing");
+        }
+
+        if (contentImage != null)
+        {
+            bool hasSprite = set.contentImage != null;
+            contentImage.sprite = hasSprite ? set.contentImage : null;
+            contentImage.gameObject.SetActive(hasSprite);
+        }
+
+        if (_spawnedObject != null) 
+            Destroy(_spawnedObject);
+        
+        if (set.modelPrefab != null && modelAnchor != null) {
+            _spawnedObject = Instantiate(set.modelPrefab, modelAnchor.position, modelAnchor.rotation, modelAnchor);
+        }
+        if (audioSource != null && set.narrationAudio != null)
+        {
+            audioSource.clip = set.narrationAudio;
+            audioSource.Play();
+        }
+    }
+
+    public void Hide()
+    {
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Stop();
+        }
+
+        if (_spawnedObject != null)
+        {
+            Destroy(_spawnedObject);
+            _spawnedObject = null;
+        }
+        gameObject.SetActive(false);
+
+    }
+
+    public void TrackPosition(Vector3 worldPosition, Quaternion worldRotation)
+    {
+        transform.position = worldPosition;
+        transform.rotation = worldRotation;
+    }
+
+
+    [ContextMenu("Test Display")]
+    public void TestDisplay()
+    {
+        if (testSet != null)
+            Display(testSet);
+        else
+            Debug.LogWarning("Assign a testSet in the Inspector first");
+    }
+
+    [ContextMenu("Test Hide")]
+    public void TestHide()
+    {
+        Hide();
+    }
+}

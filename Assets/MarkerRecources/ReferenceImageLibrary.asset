@@ -18,181 +18,181 @@ MonoBehaviour:
     m_Storage: []
   m_Images:
   - m_SerializedGuid:
-      m_GuidLow: 4738424549119826838
-      m_GuidHigh: 16011850230031967126
+      m_GuidLow: 5216682350948433891
+      m_GuidHigh: 10163250024234499716
     m_SerializedTextureGuid:
-      m_GuidLow: 7931981204304792187
-      m_GuidHigh: 12706885226075110152
+      m_GuidLow: 16173723240300726940
+      m_GuidHigh: 13749591557390200456
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Batap
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5747367139559391166
-      m_GuidHigh: 13413912409542178192
+      m_GuidLow: 5450349731563373022
+      m_GuidHigh: 16652283168606920111
     m_SerializedTextureGuid:
-      m_GuidLow: 11949197230621680395
-      m_GuidHigh: 10670358492802687738
+      m_GuidLow: 7914148682398366709
+      m_GuidHigh: 13580524199533273275
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Bdinding
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5026802170705393912
-      m_GuidHigh: 4312525993566248588
+      m_GuidLow: 5027261115230696680
+      m_GuidHigh: 13766294998830205360
     m_SerializedTextureGuid:
-      m_GuidLow: 9918283884974314740
-      m_GuidHigh: 621643251722647288
+      m_GuidLow: 8382459077846411694
+      m_GuidHigh: 557691444624103368
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Bpondasi
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5735347893740903132
-      m_GuidHigh: 17950198154344135340
+      m_GuidLow: 5218761620037052529
+      m_GuidHigh: 10326313934613607047
     m_SerializedTextureGuid:
-      m_GuidLow: 1293699570275642295
-      m_GuidHigh: 11663861225246407721
+      m_GuidLow: 11917677680715188570
+      m_GuidHigh: 5989476742411898009
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: BRatap
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 4826045790788205095
-      m_GuidHigh: 17203474131521452959
+      m_GuidLow: 4772691800513536172
+      m_GuidHigh: 8843283621329358241
     m_SerializedTextureGuid:
-      m_GuidLow: 4135633930140134002
-      m_GuidHigh: 13939765801179448363
+      m_GuidLow: 9963182852683115043
+      m_GuidHigh: 3580982453706375147
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: BRdinding
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 4987824927164487084
-      m_GuidHigh: 10830345688108354988
+      m_GuidLow: 5478187275913852431
+      m_GuidHigh: 6861777299141150630
     m_SerializedTextureGuid:
-      m_GuidLow: 4802187418139180953
-      m_GuidHigh: 4565961090536789928
+      m_GuidLow: 9711133682321799891
+      m_GuidHigh: 14683830184007241240
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: BRpondasi
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5672385901276396344
-      m_GuidHigh: 189313296169548467
+      m_GuidLow: 5535531970278281323
+      m_GuidHigh: 416672570953284779
     m_SerializedTextureGuid:
-      m_GuidLow: 14466840469504272129
-      m_GuidHigh: 15025786226801464329
+      m_GuidLow: 16466307816377912328
+      m_GuidHigh: 16997983877624686907
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Jatap
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5187229846680032753
-      m_GuidHigh: 17344598196916691105
+      m_GuidLow: 4938946405994590828
+      m_GuidHigh: 2139906696757367465
     m_SerializedTextureGuid:
-      m_GuidLow: 9670513867356687882
-      m_GuidHigh: 3992631445065650504
+      m_GuidLow: 16317800642957876472
+      m_GuidHigh: 14339523057718963370
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Jdinding
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5009646943765272539
-      m_GuidHigh: 17153420818556342406
+      m_GuidLow: 5306333009148165197
+      m_GuidHigh: 13622694092431531393
     m_SerializedTextureGuid:
-      m_GuidLow: 7031291007298572002
-      m_GuidHigh: 12591463587896642443
+      m_GuidLow: 6148797029753162373
+      m_GuidHigh: 12183786038187500410
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Jpondasi
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5209267069699004920
-      m_GuidHigh: 5260941893314455444
+      m_GuidLow: 5554633613797255652
+      m_GuidHigh: 9974416142191611836
     m_SerializedTextureGuid:
-      m_GuidLow: 8607536181321694544
-      m_GuidHigh: 12843750803294137163
+      m_GuidLow: 1419997403863923083
+      m_GuidHigh: 4357410729065933832
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Satap
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5532858726993316735
-      m_GuidHigh: 12425396935461840818
+      m_GuidLow: 5419813606100232566
+      m_GuidHigh: 8969287383548020613
     m_SerializedTextureGuid:
-      m_GuidLow: 13822740100400313093
-      m_GuidHigh: 8664757395489334475
+      m_GuidLow: 672211361169093825
+      m_GuidHigh: 17285061279540350843
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Sdinding
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5615432089646060502
-      m_GuidHigh: 16250337108254703807
+      m_GuidLow: 5437296239744407940
+      m_GuidHigh: 10948504523928310455
     m_SerializedTextureGuid:
-      m_GuidLow: 16106132207885294237
-      m_GuidHigh: 1190694630089242377
+      m_GuidLow: 5239009483263374508
+      m_GuidHigh: 4779655272171348826
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Spondasi
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 4799258869389303780
-      m_GuidHigh: 3278700255359048625
+      m_GuidLow: 5692086241495050642
+      m_GuidHigh: 13506671647092655546
     m_SerializedTextureGuid:
-      m_GuidLow: 5468713219231438977
-      m_GuidHigh: 12963514264627380232
+      m_GuidLow: 2473630509994795171
+      m_GuidHigh: 16080318846443614392
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Tatap
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5266467242278337492
-      m_GuidHigh: 13163528543922702783
+      m_GuidLow: 5352291121334986879
+      m_GuidHigh: 7717380529542355866
     m_SerializedTextureGuid:
-      m_GuidLow: 8085232513127276496
-      m_GuidHigh: 3094610439582051017
+      m_GuidLow: 1122669941593124596
+      m_GuidHigh: 10287215517715249627
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Tdinding
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5525941507640704662
-      m_GuidHigh: 12056151622438788500
+      m_GuidLow: 4725473776091813491
+      m_GuidHigh: 17299056432555678116
     m_SerializedTextureGuid:
-      m_GuidLow: 6346881818380293819
-      m_GuidHigh: 7158806412996699947
+      m_GuidLow: 1708015319444787982
+      m_GuidHigh: 18232763326215491530
     m_Size: {x: 0.1, y: 0.13994674}
     m_SpecifySize: 1
     m_Name: Tpondasi
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 4831616100969112710
-      m_GuidHigh: 12013156043474450578
+      m_GuidLow: 5171520039224329497
+      m_GuidHigh: 6447333661377483690
     m_SerializedTextureGuid:
-      m_GuidLow: 1032638710359201439
-      m_GuidHigh: 3920459459911949657
+      m_GuidLow: 1563954602414882518
+      m_GuidHigh: 3262406099745779706
     m_Size: {x: 0.1, y: 0.13981359}
     m_SpecifySize: 1
     m_Name: WLatap
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5259849065908541227
-      m_GuidHigh: 9903281788486284989
+      m_GuidLow: 5085960353456049158
+      m_GuidHigh: 12906283083289365916
     m_SerializedTextureGuid:
-      m_GuidLow: 4022927690048372579
-      m_GuidHigh: 1090200298888226680
+      m_GuidLow: 1951284747600263390
+      m_GuidHigh: 1433049504976055576
     m_Size: {x: 0.1, y: 0.13981359}
     m_SpecifySize: 1
     m_Name: WLdinding
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5057347015987518279
-      m_GuidHigh: 8104757316179440778
+      m_GuidLow: 4787755057742548187
+      m_GuidHigh: 7859517741084012196
     m_SerializedTextureGuid:
-      m_GuidLow: 11120760193192586759
-      m_GuidHigh: 2275896982401601818
+      m_GuidLow: 6292930734940884441
+      m_GuidHigh: 3252410202522967656
     m_Size: {x: 0.1, y: 0.13981359}
     m_SpecifySize: 1
     m_Name: WLpondasi
