@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: 6_1
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Kesultanan Demak
+  requiredCards: 6_1
+  narrationText: Kesultanan Demak adalah kerajaan Islam pertama di Pulau Jawa yang
+    didirikan oleh Raden Patah, putra Raja Brawijaya V dari Majapahit. Berawal dari
+    sebuah kadipaten kecil bawahan Majapahit, Demak tumbuh menjadi kekuatan dominan
+    seiring melemahnya Majapahit akibat konflik internal. Demak akhirnya mengambil
+    alih kendali politik di Jawa dan melancarkan serangkaian serangan yang mengakhiri
+    keberadaan Majapahit pada tahun 1527.
+  contentImage: {fileID: 21300000, guid: d809399c10828bc4c99d65da86a5c8ca, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

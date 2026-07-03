@@ -15,7 +15,7 @@ public class CardSetManager : MonoBehaviour
     public ARTrackedImageManager imageManager;
 
     [Header("Card Sets")]
-    public List<CardSet> cardSets;
+    public List<CardSetData> cardSets;
 
     [Header("Content Display")]
     [Tooltip("The single ARContentDisplay prefab instance already placed in the scene.")]
@@ -44,7 +44,7 @@ public class CardSetManager : MonoBehaviour
     private readonly Dictionary<string, ARTrackedImage> _trackedImagesByName =
         new Dictionary<string, ARTrackedImage>();
 
-    private CardSet _activeSet;        // Set currently being displayed
+    private CardSetData _activeSet;        // Set currently being displayed
     private bool _isShowingContent;    // True while the timer coroutine is running
     private bool _isOnCooldown;        // True during the post-hide cooldown
 
@@ -102,7 +102,11 @@ public class CardSetManager : MonoBehaviour
         foreach (var img in args.updated) RegisterCard(img);
         foreach (var img in args.removed) UnregisterCard(img);
 
-        CheckSets();
+        if (_detectedCards.Count >=3)
+        {
+            CheckSets();
+        }
+        
         UpdateDebugUI();
     }
 
@@ -149,7 +153,7 @@ public class CardSetManager : MonoBehaviour
         }
     }
 
-    private bool IsSetComplete(CardSet set)
+    private bool IsSetComplete(CardSetData set)
     {
         foreach (var card in set.requiredCards)
         {
@@ -159,7 +163,7 @@ public class CardSetManager : MonoBehaviour
         return true;
     }
 
-    private void TriggerSet(CardSet set)
+    private void TriggerSet(CardSetData set)
     {
         _activeSet = set;
         _isShowingContent = true;
@@ -180,7 +184,7 @@ public class CardSetManager : MonoBehaviour
     /// Moves contentDisplay to sit above requiredCards[1] (the middle card).
     /// Falls back to index 0 if the set has fewer than 2 cards.
     /// </summary>
-    private void TryAnchorToMiddleCard(CardSet set)
+    private void TryAnchorToMiddleCard(CardSetData set)
     {
         if (set.requiredCards == null || set.requiredCards.Count == 0)
             return;

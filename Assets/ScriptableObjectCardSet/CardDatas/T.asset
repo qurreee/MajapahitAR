@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: T
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Candi Tikus
+  requiredCards: T
+  narrationText: Candi Tikus mendapat namanya karena saat ditemukan kembali, lokasi
+    candi ini merupakan sarang tikus. Candi ini digunakan sebagai pemandian para
+    raja, putri, dan permaisuri Majapahit, dan strukturnya dianggap mewakili kesucian
+    Gunung Mahameru sebagai rumah para dewa. Bentuknya menyerupai kolam dengan undakan
+    dan 46 pancuran, yang juga diduga berfungsi sebagai sistem penampungan dan distribusi
+    air bagi masyarakat Trowulan
+  contentImage: {fileID: 21300000, guid: 010b088dce0bb00439c8dd48851a6298, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

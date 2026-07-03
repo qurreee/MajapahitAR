@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: 4_2
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Negarakertagama
+  requiredCards: 4_2
+  narrationText: Negarakertagama adalah karya sastra berbentuk kakawin atau puisi
+    panjang yang ditulis oleh Mpu Prapanca pada masa pemerintahan Hayam Wuruk. Karya
+    ini mencatat secara rinci kehidupan kerajaan, wilayah kekuasaan, dan kemegahan
+    Majapahit pada masa kejayaannya, sehingga menjadi sumber sejarah yang sangat
+    berharga hingga hari ini. Pada tahun 2008, UNESCO menetapkan Negarakertagama
+    sebagai bagian dari Memory of the World, mengakuinya sebagai warisan dokumen
+    penting bagi peradaban dunia.
+  contentImage: {fileID: 0}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

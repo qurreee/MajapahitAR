@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: 5_1
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Wikramawardhana
+  requiredCards: 5_1
+  narrationText: Wikramawardhana adalah raja Majapahit yang memimpin Keraton Kulon
+    atau wilayah barat kerajaan setelah wafatnya Hayam Wuruk. Ia terlibat dalam Perang
+    Paregreg melawan Bhre Wirabhumi yang memimpin Keraton Wetan, sebuah perang saudara
+    yang memperebutkan kekuasaan penuh atas Majapahit. Meskipun berhasil memenangkan
+    perang, kemenangan ini justru menguras kekuatan kerajaan dan mengawali periode
+    kemunduran Majapahit.
+  contentImage: {fileID: 21300000, guid: 63f99570b3c861844b756c173fc53518, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

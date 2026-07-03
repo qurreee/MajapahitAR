@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: WL
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Candi Wringin Lawang
+  requiredCards: 
+  narrationText: "Wringin Lawang\tCandi Wringin Lawang adalah gerbang megah peninggalan
+    Majapahit yang diperkirakan berfungsi sebagai pintu masuk ke kompleks istana
+    Majapahit. Candi ini memiliki desain arsitektur khas berupa candi bentar \u2014
+    dua bagian bangunan terpisah tanpa atap yang mencerminkan gaya arsitektur Hindu-Buddha
+    pada masanya. Nama Wringin Lawang sendiri berasal dari kata \"pintu\" dan pohon
+    beringin yang konon pernah mengapit gapura ini di kedua sisinya."
+  contentImage: {fileID: 21300000, guid: 8a2990d34861db5409c9be238bcc3d7e, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

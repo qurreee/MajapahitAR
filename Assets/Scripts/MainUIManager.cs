@@ -6,20 +6,20 @@ public class MainUIManager : MonoBehaviour
 {
     public UIDocument uiDocument;
 
-    private Button quizButton;
+    private Button backButton;
 
     private void Start()
     {
         var root = uiDocument.rootVisualElement;
-        quizButton = root.Q<Button>("QuizButton");
-        if (quizButton != null )
+        backButton = root.Q<Button>("BackButton");
+        if (backButton != null )
         {
-            quizButton.clicked += gotoQuiz;
+            backButton.clicked += goBack;
         }
     }
 
-    void gotoQuiz()
+    void goBack()
     {
-        SceneManager.LoadScene("QuizScene");
+        SceneManager.LoadScene("MainMenuScene");
     }
 }

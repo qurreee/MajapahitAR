@@ -22,35 +22,30 @@ public class ARContentDisplay : MonoBehaviour
 
 
     [Header("Testing")]
-    public CardSet testSet;
+    public CardSetData testSet;
+    public CardData testCard;
     /// <summary>
     /// populate and show all available content from cardset
     /// call once when set is complete
     /// </summary>
 
     public UIDocument UIDocument;
-    private Label _debugLabel;
 
     private void Awake()
     {
         if (UIDocument != null)
         {
             var root = UIDocument.rootVisualElement;
-            _debugLabel = root.Q<Label>("DebugText");
         }
 
         }
 
-    public void Display(CardSet set)
+    public void Display(CardSetData set)
     {
         gameObject.SetActive(true);
 
         Debug.Log($"Display called — image: {set.contentImage}, text: {set.narrationText}, imageComp: {contentImage}, textComp: {narrationText}");
         
-        if (_debugLabel != null)
-        {
-            _debugLabel.text = $"img:{contentImage != null} sprite:{set.contentImage != null} active:{contentImage?.gameObject.activeSelf} narr:{narrationText != null}";
-        }
 
         if (cardSetNameText != null)
         {
@@ -87,6 +82,49 @@ public class ARContentDisplay : MonoBehaviour
         }
     }
 
+    public void Display(CardData card)
+    {
+        gameObject.SetActive(true);
+        Debug.Log($"Display called — image: {card.contentImage}, text: {card.narrationText}, imageComp: {contentImage}, textComp: {narrationText}");
+
+
+        if (cardSetNameText != null)
+        {
+            cardSetNameText.text = card.cardName;
+        }
+
+        if (narrationText != null)
+        {
+            narrationText.text = card.narrationText;
+            narrationText.gameObject.SetActive(!string.IsNullOrEmpty(card.narrationText));
+        }
+        else
+        {
+            Debug.Log("Narration Text Missing");
+        }
+
+        if (contentImage != null)
+        {
+            bool hasSprite = card.contentImage != null;
+            contentImage.sprite = hasSprite ? card.contentImage : null;
+            contentImage.gameObject.SetActive(hasSprite);
+        }
+
+        if (_spawnedObject != null)
+            Destroy(_spawnedObject);
+
+        if (card.modelPrefab != null && modelAnchor != null)
+        {
+            _spawnedObject = Instantiate(card.modelPrefab, modelAnchor.position, modelAnchor.rotation, modelAnchor);
+        }
+
+        if (audioSource != null && card.narrationAudio != null)
+        {
+            audioSource.clip = card.narrationAudio;
+            audioSource.Play();
+        }
+    }
+
     public void Hide()
     {
         if (audioSource != null && audioSource.isPlaying)
@@ -113,8 +151,8 @@ public class ARContentDisplay : MonoBehaviour
     [ContextMenu("Test Display")]
     public void TestDisplay()
     {
-        if (testSet != null)
-            Display(testSet);
+        if (testCard != null)
+            Display(testCard);
         else
             Debug.LogWarning("Assign a testSet in the Inspector first");
     }

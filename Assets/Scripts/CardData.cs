@@ -1,12 +1,11 @@
-using NUnit.Framework;
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
-[CreateAssetMenu(fileName = "CardSet", menuName = "Scriptable Objects/CardSet")]
-public class CardSet : ScriptableObject
+[CreateAssetMenu(fileName = "CardData", menuName = "Scriptable Objects/CardData")]
+public class CardData : ScriptableObject
 {
-    public string setName;
-    public List<string> requiredCards;
+    public string cardName;
+    public string requiredCards;
 
 
     [TextArea(5, 10)]

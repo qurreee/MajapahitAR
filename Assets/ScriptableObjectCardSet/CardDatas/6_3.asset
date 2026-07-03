@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: 6_3
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Girindrawardhana
+  requiredCards: 6_3
+  narrationText: Girindrawardhana atau yang dikenal dengan gelar Brawijaya V adalah
+    raja terakhir Kerajaan Majapahit yang berhasil memegang tampuk kekuasaan setelah
+    serangkaian perebutan tahta yang panjang. Di masa pemerintahannya, Majapahit
+    yang sudah sangat melemah mencoba bertahan dengan menjalin hubungan dengan bangsa
+    Portugis yang mulai masuk ke Nusantara. Langkah ini justru memancing serangan
+    dari Kesultanan Demak yang akhirnya mengakhiri keberadaan Majapahit untuk selamanya.
+  contentImage: {fileID: 21300000, guid: 46d177587d8563d4395ff06ff1bfe95f, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

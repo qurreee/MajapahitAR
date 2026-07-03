@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: C
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Candi Cetho
+  requiredCards: C
+  narrationText: Candi Cetho berlokasi di Karanganyar, Jawa Tengah, dan dibangun
+    pada masa akhir Majapahit dengan arsitektur yang khas. Candi ini memiliki 13
+    teras dengan banyak anak tangga yang dilengkapi arca dan punden di sepanjang
+    tangganya. Dibangun di lereng Gunung Lawu, Candi Cetho menjadi salah satu bukti
+    bahwa pengaruh budaya Majapahit menjangkau jauh ke wilayah Jawa Tengah bahkan
+    di saat kerajaan mulai melemah.
+  contentImage: {fileID: 21300000, guid: 0f96768025653974487b7b92af194735, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

@@ -1,14 +1,14 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement style="flex-grow: 1; flex-direction: column;">
-        <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
-            <ui:Label text="Label" name="CardList" style="flex-grow: 7; font-size: 48px; color: rgb(255, 255, 255);"/>
-            <ui:Label text="Label" name="CardCount" style="flex-grow: 1; font-size: 72px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
-            <ui:Label text="Label" name="ModelTimer" style="flex-grow: 1; font-size: 72px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
+        <ui:VisualElement style="flex-grow: 0; flex-direction: row; align-content: auto; align-self: auto; justify-content: flex-start; align-items: auto; height: auto;">
+            <ui:Button text="Back &#10;to Menu" name="BackButton" style="flex-grow: 0; font-size: 32px; margin-top: 0; margin-right: auto; margin-bottom: auto; height: auto; margin-left: auto; padding-top: 20px; padding-bottom: 20px; padding-left: 20px; padding-right: 20px; align-items: auto; align-content: auto; align-self: auto;"/>
+            <ui:VisualElement style="flex-grow: 1;"/>
         </ui:VisualElement>
-        <ui:VisualElement name="" style="flex-grow: 10;"/>
+        <ui:VisualElement name="" style="flex-grow: 12;"/>
         <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
-            <ui:Label text="Label" name="DebugText" style="flex-grow: 9; font-size: 47px; color: rgb(255, 255, 255);"/>
-            <ui:Button text="Quiz" name="QuizButton" style="flex-grow: 1; font-size: 32px;"/>
+            <ui:Label text="" name="CardList" style="flex-grow: 7; font-size: 48px; color: rgb(255, 255, 255);"/>
+            <ui:Label text="" name="CardCount" style="flex-grow: 1; font-size: 72px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
+            <ui:Label text="" name="ModelTimer" style="flex-grow: 1; font-size: 72px; -unity-text-align: middle-center; color: rgb(255, 255, 255);"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

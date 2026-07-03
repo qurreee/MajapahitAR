@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: 5_2
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Perang Paregreg
+  requiredCards: 5_2
+  narrationText: Perang Paregreg adalah perang saudara yang terjadi antara tahun
+    1405 hingga 1406 antara Keraton Kulon yang dipimpin Wikramawardhana dan Keraton
+    Wetan yang dipimpin Bhre Wirabhumi. Nama Paregreg sendiri mencerminkan sifat
+    perang ini yang terjadi secara terus-menerus dan sporadis di berbagai tempat
+    sebelum mencapai puncaknya dalam Paregreg Agung. Perang ini melemahkan Majapahit
+    secara signifikan dan menjadi salah satu faktor utama yang mengawali keruntuhan
+    kerajaan.
+  contentImage: {fileID: 21300000, guid: ac0682d1edd41234e872a79b2637ab01, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

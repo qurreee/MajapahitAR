@@ -171,6 +171,7 @@ MonoBehaviour:
   narrationText: {fileID: 1444745183}
   audioSource: {fileID: 0}
   testSet: {fileID: 11400000, guid: 1b48994aac2e3604b808ae024cb31c8d, type: 2}
+  testCard: {fileID: 0}
   UIDocument: {fileID: 1544943574}
 --- !u!1 &410087039
 GameObject:
@@ -299,6 +300,50 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &473345754
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 473345756}
+  - component: {fileID: 473345755}
+  m_Layer: 0
+  m_Name: backbutton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &473345755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473345754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 248c6028e25bac2498a87c2a8dd08c11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackButtonHandler
+--- !u!4 &473345756
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473345754}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.05584, y: 0.00214, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &485202737
 GameObject:
   m_ObjectHideFlags: 0
@@ -740,14 +785,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151083970}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.60876137, y: 0, z: 0, w: 0.7933534}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2059517601}
   m_Father: {fileID: 383652562}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 75, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -1378,15 +1423,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardSetManager
   imageManager: {fileID: 1531694058}
   cardSets:
-  - {fileID: 11400000, guid: 4258a72fe67cf9a46a8d9480dd9f3a6a, type: 2}
-  - {fileID: 11400000, guid: 1b48994aac2e3604b808ae024cb31c8d, type: 2}
-  - {fileID: 11400000, guid: 8600e066e766ce344a7f892f77bc0399, type: 2}
-  - {fileID: 11400000, guid: 6b28475acfef9e84482e0d2e0809e1ea, type: 2}
-  - {fileID: 11400000, guid: 145a0a223cb9ba645ab4ecf4ac6fca77, type: 2}
-  - {fileID: 11400000, guid: e66a6d02cab58ad419dc1a86a767a660, type: 2}
+  - {fileID: 11400000, guid: 01cbf199bc98e8b4ab7cb4f417ebc758, type: 2}
+  - {fileID: 11400000, guid: 243f7edc73f92004c9cc4badb286b67c, type: 2}
+  - {fileID: 11400000, guid: 76bdf45df88037c45b2a87e3f6e3b660, type: 2}
+  - {fileID: 11400000, guid: 18c8906629f9aa9489825293169f36bc, type: 2}
+  - {fileID: 11400000, guid: 90cddededb7c92c4e977eb9bf02e93a6, type: 2}
+  - {fileID: 11400000, guid: f3b16311f49d3ca4d9e43a98b91bc611, type: 2}
   contentDisplay: {fileID: 383652563}
   displayHeightOffset: 0.1
-  displayDuration: 10
+  displayDuration: 20
   cooldownDuration: 2
   uiDocument: {fileID: 1544943574}
 --- !u!1 &1544943573
@@ -1909,3 +1954,4 @@ SceneRoots:
   - {fileID: 1544943575}
   - {fileID: 2009460156}
   - {fileID: 383652562}
+  - {fileID: 473345756}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d7d536c193414794c05b8ec2a95a5, type: 3}
+  m_Name: P
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Candi Pari
+  requiredCards: P
+  narrationText: 'Candi Pari adalah peninggalan Kerajaan Majapahit yang dibangun
+    di Desa Candi Pari, Porong, Sidoarjo, pada masa pemerintahan Hayam Wuruk. Candi
+    ini memiliki arsitektur khas dengan bahan batu bata merah dan dianggap sebagai
+    salah satu bukti luasnya pengaruh pembangunan keagamaan Majapahit hingga ke wilayah
+    delta Sungai Brantas. Keberadaannya di Sidoarjo menunjukkan bahwa pusat peradaban
+    Majapahit tidak hanya terpusat di Trowulan, tetapi menyebar ke berbagai wilayah
+    di Jawa Timur. '
+  contentImage: {fileID: 21300000, guid: 8c41ce4e77902b54caed8c63eb504f04, type: 3}
+  modelPrefab: {fileID: 0}
+  narrationAudio: {fileID: 0}

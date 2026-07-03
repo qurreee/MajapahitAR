@@ -573,13 +573,13 @@ MonoBehaviour:
     - Dieng
     - Banten
     correctAnswerIndex: 0
-  - question: Patih Nambi dikenal sebagai?
+  - question: Ranggalawe dikenal sebagai?
     choices:
     - Raja Pertama Majapahit
     - Tokoh Pemberontakan
-    - Mahapatih Majapahit
+    - Pengawal Raja
     - Penulis kitab Sutasoma
-    correctAnswerIndex: 2
+    correctAnswerIndex: 1
   - question: Retaknya kekuasaan Majapahit terjadi karena?
     choices:
     - Banyak konflik internal
@@ -608,6 +608,43 @@ MonoBehaviour:
     - Demak
     - Pajajaran
     correctAnswerIndex: 1
+  - question: Kerajaan Majapahit didirikan setelah runtuhnya kerajaan...
+    choices:
+    - Sriwijaya
+    - Singhasari
+    - Demak
+    - Pajajaran
+    correctAnswerIndex: 1
+  - question: Pusat pemerintahan Majapahit berada di wilayah yang sekarang dikenal
+      sebagai...
+    choices:
+    - Bali
+    - Trowulan
+    - Banten
+    - Kediri
+    correctAnswerIndex: 1
+  - question: Siapakah raja kedua Kerajaan Majapahit setelah Raden Wijaya?
+    choices:
+    - Hayam Wuruk
+    - Tribhuwana Tunggadewi
+    - Jayanegara
+    - Wikramawardhana
+    correctAnswerIndex: 2
+  - question: Perang Paregreg terjadi karena perebutan kekuasaan antara Wikramawardhana
+      dan...
+    choices:
+    - Hayam Wuruk
+    - Bhre Wirabhumi
+    - Jayanegara
+    - Gajah Mada
+    correctAnswerIndex: 1
+  - question: Kerajaan yang berkembang setelah melemahnya Majapahit adalah...
+    choices:
+    - Sriwijaya
+    - Tarumanegara
+    - Kesultanan Demak
+    - Kutai
+    correctAnswerIndex: 2
   uiDocument: {fileID: 482810016}
 --- !u!4 &1369323914
 Transform:

@@ -43,7 +43,7 @@ public class QuizManager : MonoBehaviour
             revealButton.clicked += RevealAnswer;
 
         if (backButton != null)
-            backButton.clicked += ReturnToAR;
+            backButton.clicked += ReturnToMenu;
     }
 
 
@@ -104,9 +104,9 @@ public class QuizManager : MonoBehaviour
         }
     }
 
-    void ReturnToAR()
+    void ReturnToMenu()
     {
-        SceneManager.LoadScene("MainScene"); // change to your scene name
+        SceneManager.LoadScene("MainMenuScene"); // change to your scene name
     }
 
     void ShowNoMoreQuestions()
