@@ -21,5 +21,5 @@ MonoBehaviour:
     kemajuan di berbagai bidang mulai dari perdagangan, pemerintahan, hingga seni
     dan budaya.
   contentImage: {fileID: 21300000, guid: 4c71256916c82054f95523b0e68b2ed5, type: 3}
-  modelPrefab: {fileID: 0}
-  narrationAudio: {fileID: 0}
+  modelPrefab: {fileID: 5324342151391318358, guid: eb2f6f7a88617db4aa7d3c4180704108, type: 3}
+  narrationAudio: {fileID: 8300000, guid: 2052fa6556e7e534f9e31d6fece7bf45, type: 3}

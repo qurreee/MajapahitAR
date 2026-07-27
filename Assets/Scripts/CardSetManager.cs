@@ -172,6 +172,10 @@ public class CardSetManager : MonoBehaviour
         TryAnchorToMiddleCard(set);
 
         contentDisplay.Display(set);
+        float duration = displayDuration;
+        if (set.narrationAudio != null)
+            duration = Mathf.Max(displayDuration, set.narrationAudio.length);
+
 
         StartCoroutine(ContentTimer(displayDuration));
     }

@@ -69,11 +69,14 @@ public class ARContentDisplay : MonoBehaviour
             contentImage.gameObject.SetActive(hasSprite);
         }
 
-        if (_spawnedObject != null) 
-            Destroy(_spawnedObject);
-        
+        foreach (Transform child in modelAnchor)
+        {
+            Destroy(child.gameObject);
+        }
+        _spawnedObject = null;
+
         if (set.modelPrefab != null && modelAnchor != null) {
-            _spawnedObject = Instantiate(set.modelPrefab, modelAnchor.position, modelAnchor.rotation, modelAnchor);
+            _spawnedObject = Instantiate(set.modelPrefab, modelAnchor);
         }
         if (audioSource != null && set.narrationAudio != null)
         {
@@ -110,12 +113,15 @@ public class ARContentDisplay : MonoBehaviour
             contentImage.gameObject.SetActive(hasSprite);
         }
 
-        if (_spawnedObject != null)
-            Destroy(_spawnedObject);
+        foreach (Transform child in modelAnchor)
+        {
+            Destroy(child.gameObject);
+        }
+        _spawnedObject = null;
 
         if (card.modelPrefab != null && modelAnchor != null)
         {
-            _spawnedObject = Instantiate(card.modelPrefab, modelAnchor.position, modelAnchor.rotation, modelAnchor);
+            _spawnedObject = Instantiate(card.modelPrefab, modelAnchor);
         }
 
         if (audioSource != null && card.narrationAudio != null)
@@ -134,7 +140,10 @@ public class ARContentDisplay : MonoBehaviour
 
         if (_spawnedObject != null)
         {
-            Destroy(_spawnedObject);
+            foreach (Transform child in modelAnchor)
+            {
+                DestroyImmediate(child.gameObject);
+            }
             _spawnedObject = null;
         }
         gameObject.SetActive(false);

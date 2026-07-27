@@ -132,7 +132,12 @@ public class CardIndividualManager : MonoBehaviour
         AnchorToCard(img);
         contentDisplay.Display(card);
 
-        StartCoroutine(ContentTimer(displayDuration));
+        float duration = displayDuration;
+        if (card.narrationAudio != null)
+            duration = Mathf.Max(displayDuration, card.narrationAudio.length);
+
+        StartCoroutine(ContentTimer(duration));
+        Debug.Log(duration);
     }
 
     // ---------------------------------------------------------------

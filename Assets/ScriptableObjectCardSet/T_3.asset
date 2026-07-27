@@ -27,4 +27,4 @@ MonoBehaviour:
     yang sangat luas di Nusantara.
   contentImage: {fileID: 21300000, guid: 828894d5187e7bb43a0dc24c1a5d4908, type: 3}
   modelPrefab: {fileID: 0}
-  narrationAudio: {fileID: 0}
+  narrationAudio: {fileID: 8300000, guid: ecd3e4d465872ae42bac2cecd161b418, type: 3}
